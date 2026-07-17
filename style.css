@@ -1,0 +1,1469 @@
+/*==================================================
+    TUGAS PRAKTEK WEB DEVELOPMENT
+    Whimsical Fairy Theme
+    Part 1
+==================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+
+    --beige:#F7F3EA;
+    --beige2:#EFE8D8;
+
+    --green:#BFD8B8;
+    --green2:#93B68A;
+
+    --white:#ffffff;
+
+    --text:#5F6658;
+
+    --shadow:0 12px 35px rgba(0,0,0,.12);
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:
+    radial-gradient(circle at top left,#ffffff 0%,transparent 35%),
+    radial-gradient(circle at bottom right,#dcefd7 0%,transparent 30%),
+    linear-gradient(135deg,#F7F3EA,#E7F0E2);
+
+    color:var(--text);
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+}
+
+/*============================
+Scrollbar
+=============================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#A7C79B;
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#F4EFE5;
+
+}
+
+/*============================
+Bubble
+=============================*/
+
+#bubble-container{
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    top:0;
+    left:0;
+
+    overflow:hidden;
+
+    z-index:5;
+
+    pointer-events:none;
+
+}
+
+.bubble{
+
+    position:absolute;
+
+    bottom:-120px;
+
+    object-fit:contain;
+
+    cursor:pointer;
+
+    animation:floatBubble linear infinite;
+
+    background:none;
+
+    border:none;
+
+    filter:drop-shadow(0 0 12px rgba(255,255,255,.45));
+
+    opacity:.45;
+
+mix-blend-mode:screen;
+
+transition:.3s;
+
+pointer-events:auto;
+
+}
+
+.bubble:hover{
+
+    transform:scale(1.15);
+
+    opacity:.8;
+
+}
+
+@keyframes floatBubble{
+
+    from{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    25%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+        translateY(-120vh)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/*============================
+Sparkle
+=============================*/
+
+.sparkle{
+
+    position:fixed;
+
+    width:12px;
+
+    height:12px;
+
+    background:white;
+
+    border-radius:50%;
+
+    filter:blur(2px);
+
+    animation:twinkle 3s infinite;
+
+    opacity:.6;
+
+}
+
+.s1{
+
+    top:15%;
+    left:20%;
+
+}
+
+.s2{
+
+    top:60%;
+    left:75%;
+
+}
+
+.s3{
+
+    top:30%;
+    left:90%;
+
+}
+
+.s4{
+
+    top:82%;
+    left:10%;
+
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+
+        transform:scale(.6);
+
+        opacity:.3;
+
+    }
+
+    50%{
+
+        transform:scale(1.5);
+
+        opacity:1;
+
+    }
+
+}
+
+/*============================
+Floating Leaves
+=============================*/
+
+.leaf{
+
+    position:fixed;
+
+    width:55px;
+
+    opacity:.35;
+
+    z-index:-1;
+
+    animation:leafFloat 12s ease-in-out infinite;
+
+}
+
+.leaf1{
+
+    top:8%;
+    left:5%;
+
+}
+
+.leaf2{
+
+    right:5%;
+    top:40%;
+
+}
+
+.leaf3{
+
+    left:50%;
+    bottom:8%;
+
+}
+
+@keyframes leafFloat{
+
+    0%{
+
+        transform:
+        translateY(0)
+        rotate(0);
+
+    }
+
+    50%{
+
+        transform:
+        translateY(-25px)
+        rotate(15deg);
+
+    }
+
+    100%{
+
+        transform:
+        translateY(0)
+        rotate(0);
+
+    }
+
+}
+
+/*============================
+Header
+=============================*/
+
+header{
+
+    width:100%;
+
+    padding:22px 9%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    z-index:999;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(255,255,255,.25);
+
+    border-bottom:1px solid rgba(255,255,255,.3);
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    color:#65815C;
+
+}
+
+.logo img{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid rgba(255,255,255,.5);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+nav{
+
+    display:flex;
+
+    gap:35px;
+
+}
+
+nav a{
+
+    text-decoration:none;
+
+    color:#55664E;
+
+    font-weight:500;
+
+    transition:.4s;
+
+    position:relative;
+
+}
+
+nav a:hover{
+
+    color:#89A97F;
+
+}
+
+nav a::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:2px;
+
+    left:0;
+
+    bottom:-6px;
+
+    background:#89A97F;
+
+    transition:.4s;
+
+}
+
+nav a:hover::after{
+
+    width:100%;
+
+}
+
+/*============================
+Hero
+=============================*/
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:120px 9%;
+
+    gap:70px;
+
+}
+
+.hero-content{
+
+    flex:1;
+
+}
+
+.hero-content h4{
+
+    color:#7EA676;
+
+    letter-spacing:3px;
+
+    margin-bottom:18px;
+
+    text-transform:uppercase;
+
+}
+
+.hero-content h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:70px;
+
+    line-height:1.1;
+
+    color:#51614A;
+
+    margin-bottom:25px;
+
+}
+
+.hero-content p{
+
+    line-height:2;
+
+    color:#6C7366;
+
+    margin-bottom:35px;
+
+}
+
+.hero-image{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.hero-image img{
+
+    width:480px;
+
+    max-width:100%;
+
+    animation:floating 5s ease-in-out infinite;
+
+    filter:drop-shadow(0 20px 30px rgba(0,0,0,.15));
+
+}
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-18px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*============================
+Button
+=============================*/
+
+.btn{
+
+    display:inline-block;
+
+    padding:15px 38px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    background:#A8C79C;
+
+    color:white;
+
+    transition:.4s;
+
+    box-shadow:var(--shadow);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-5px);
+
+    background:#8CB082;
+
+}
+
+/*============================
+Glass Card
+=============================*/
+
+.glass-card{
+
+    background:rgba(255,255,255,.28);
+
+    backdrop-filter:blur(16px);
+
+    border-radius:30px;
+
+    border:1px solid rgba(255,255,255,.35);
+
+    padding:45px;
+
+    box-shadow:var(--shadow);
+
+}
+
+/*============================
+Heading Section
+=============================*/
+
+.heading-section{
+
+    padding:100px 9%;
+
+}
+
+.heading-section .glass-card{
+
+    text-align:center;
+
+}
+
+.heading-section h2{
+
+    font-size:42px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:#5E7158;
+
+    margin-bottom:20px;
+
+}
+
+.heading-section hr{
+
+    width:120px;
+
+    height:3px;
+
+    border:none;
+
+    margin:auto;
+
+    margin-bottom:40px;
+
+    background:#A7C79B;
+
+    border-radius:20px;
+
+}
+
+.heading-section h1{
+
+    font-size:55px;
+
+    margin-bottom:15px;
+
+    color:#597053;
+
+    font-family:'Cormorant Garamond',serif;
+
+}
+
+.heading-section h2:nth-of-type(2){
+
+    font-size:42px;
+
+    margin-bottom:14px;
+
+    color:#698762;
+
+}
+
+.heading-section h3{
+
+    font-size:34px;
+
+    margin-bottom:14px;
+
+    color:#7B8F71;
+
+}
+
+.heading-section h4{
+
+    font-size:28px;
+
+    margin-bottom:12px;
+
+    color:#8CA083;
+
+}
+
+.heading-section h5{
+
+    font-size:22px;
+
+    margin-bottom:12px;
+
+    color:#99AB90;
+
+}
+
+.heading-section h6{
+
+    font-size:18px;
+
+    color:#AAB9A0;
+
+}
+
+/*============================
+Catalog
+=============================*/
+
+.catalog{
+
+    padding:100px 9%;
+
+    text-align:center;
+
+}
+
+.catalog h2{
+
+    font-size:48px;
+
+    color:#5F715A;
+
+    font-family:'Cormorant Garamond',serif;
+
+    margin-bottom:15px;
+
+}
+
+.subtitle{
+
+    max-width:650px;
+
+    margin:auto;
+
+    line-height:1.9;
+
+    margin-bottom:60px;
+
+    color:#6D7568;
+
+}
+
+/*============================
+Product Layout
+=============================*/
+
+.products{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+    gap:35px;
+
+}
+
+/*============================
+Product Card
+=============================*/
+
+.card{
+
+    overflow:hidden;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.28);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.35);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+
+    transition:.45s;
+
+    position:relative;
+
+}
+
+.card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 25px 45px rgba(0,0,0,.18);
+
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    background:rgba(255,255,255,.18);
+
+    border-radius:50%;
+
+    top:-120px;
+
+    right:-120px;
+
+    transition:.5s;
+
+}
+
+.card:hover::before{
+
+    transform:scale(1.5);
+
+}
+
+.card img{
+
+    width:100%;
+
+    height:360px;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+.card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.info{
+
+    padding:28px;
+
+}
+
+.info h3{
+
+    font-size:28px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:#597053;
+
+    margin-bottom:12px;
+
+}
+
+.info p{
+
+    line-height:1.9;
+
+    color:#70766A;
+
+    margin-bottom:20px;
+
+}
+
+.info h4{
+
+    color:#7E9A74;
+
+    font-size:28px;
+
+    margin-bottom:22px;
+
+}
+
+/*============================
+Button Product
+=============================*/
+
+.info button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#A7C79B;
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+.info button:hover{
+
+    background:#89AD7E;
+
+    transform:translateY(-4px);
+
+}
+
+/*============================
+About
+=============================*/
+
+.about{
+
+    padding:100px 9%;
+
+}
+
+.about .glass-card{
+
+    text-align:center;
+
+}
+
+.about h2{
+
+    font-size:45px;
+
+    color:#5D7057;
+
+    font-family:'Cormorant Garamond',serif;
+
+    margin-bottom:25px;
+
+}
+
+.about p{
+
+    line-height:2;
+
+    max-width:850px;
+
+    margin:auto;
+
+    color:#6F766B;
+
+}
+
+/*============================
+Footer
+=============================*/
+
+footer{
+
+    margin-top:80px;
+
+    padding:35px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.35);
+
+    backdrop-filter:blur(15px);
+
+    border-top:1px solid rgba(255,255,255,.4);
+
+    color:#5E6C58;
+
+    font-size:15px;
+
+    letter-spacing:1px;
+
+}
+
+/*============================
+Hover Glow Effect
+=============================*/
+
+.card:hover{
+
+    box-shadow:
+    0 15px 40px rgba(163,196,149,.35),
+    0 0 30px rgba(255,255,255,.25);
+
+}
+
+.glass-card:hover{
+
+    transform:translateY(-6px);
+
+    transition:.4s;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.12),
+    0 0 25px rgba(255,255,255,.3);
+
+}
+
+/*============================
+Fade Animation
+=============================*/
+
+.fade-up{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+    transition:1s;
+
+}
+
+.fade-up.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/*============================
+Bubble Pop
+=============================*/
+
+.bubble.pop{
+
+    animation:pop .35s forwards !important;
+
+}
+
+@keyframes pop{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:scale(1.35);
+
+        opacity:.8;
+
+    }
+
+    100%{
+
+        transform:scale(0);
+
+        opacity:0;
+
+    }
+
+}
+
+/*============================
+Sparkle Effect
+=============================*/
+
+.spark{
+
+    position:fixed;
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:white;
+
+    pointer-events:none;
+
+    animation:spark .8s forwards;
+
+}
+
+@keyframes spark{
+
+    from{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+        translateY(-40px)
+        scale(0);
+
+    }
+
+}
+
+/*============================
+Card Floating
+=============================*/
+
+.card{
+
+    animation:cardFloat 6s ease-in-out infinite;
+
+}
+
+.card:nth-child(2){
+
+    animation-delay:2s;
+
+}
+
+.card:nth-child(3){
+
+    animation-delay:4s;
+
+}
+
+@keyframes cardFloat{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*============================
+Hero Image Glow
+=============================*/
+
+.hero-image img{
+
+    transition:.6s;
+
+}
+
+.hero-image img:hover{
+
+    filter:
+
+    drop-shadow(0 0 18px rgba(255,255,255,.9))
+
+    drop-shadow(0 0 30px rgba(180,220,170,.7));
+
+}
+
+/*============================
+Heading Glow
+=============================*/
+
+.hero-content h1{
+
+    animation:titleGlow 4s infinite alternate;
+
+}
+
+@keyframes titleGlow{
+
+    from{
+
+        text-shadow:
+
+        0 0 5px rgba(255,255,255,.2);
+
+    }
+
+    to{
+
+        text-shadow:
+
+        0 0 18px rgba(255,255,255,.7);
+
+    }
+
+}
+
+/*============================
+Button Animation
+=============================*/
+
+.btn,
+.info button{
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.btn::before,
+.info button::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:120%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+    120deg,
+
+    transparent,
+
+    rgba(255,255,255,.5),
+
+    transparent
+
+    );
+
+    transition:.7s;
+
+}
+
+.btn:hover::before,
+.info button:hover::before{
+
+    left:120%;
+
+}
+
+/*============================
+Responsive Tablet
+=============================*/
+
+@media(max-width:992px){
+
+header{
+
+padding:20px 6%;
+
+}
+
+.hero{
+
+flex-direction:column;
+
+text-align:center;
+
+padding-top:150px;
+
+}
+
+.hero-content h1{
+
+font-size:55px;
+
+}
+
+.hero-image img{
+
+width:380px;
+
+}
+
+.products{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+/*============================
+Responsive Mobile
+=============================*/
+
+@media(max-width:768px){
+
+header{
+
+flex-direction:column;
+
+gap:18px;
+
+}
+
+nav{
+
+gap:18px;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.hero{
+
+padding:150px 8% 80px;
+
+}
+
+.hero-content h1{
+
+font-size:42px;
+
+}
+
+.hero-content p{
+
+font-size:15px;
+
+}
+
+.heading-section h1{
+
+font-size:38px;
+
+}
+
+.heading-section h2{
+
+font-size:32px;
+
+}
+
+.catalog h2{
+
+font-size:36px;
+
+}
+
+.products{
+
+grid-template-columns:1fr;
+
+}
+
+.card img{
+
+height:300px;
+
+}
+
+.about h2{
+
+font-size:35px;
+
+}
+
+.glass-card{
+
+padding:30px;
+
+}
+
+}
+
+/*============================
+Extra Small Device
+=============================*/
+
+@media(max-width:480px){
+
+.logo{
+
+font-size:22px;
+
+}
+
+.hero-content h1{
+
+font-size:34px;
+
+}
+
+.hero-image img{
+
+width:280px;
+
+}
+
+.btn{
+
+padding:13px 28px;
+
+}
+
+.info h3{
+
+font-size:24px;
+
+}
+
+.info h4{
+
+font-size:24px;
+
+}
+
+footer{
+
+font-size:13px;
+
+padding:25px;
+
+}
+
+}
+
+/*============================
+Background Decoration
+=============================*/
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:-200px;
+
+right:-150px;
+
+width:450px;
+
+height:450px;
+
+background:
+
+radial-gradient(
+
+circle,
+
+rgba(255,255,255,.35),
+
+transparent
+
+);
+
+border-radius:50%;
+
+z-index:-2;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+bottom:-250px;
+
+left:-180px;
+
+width:500px;
+
+height:500px;
+
+background:
+
+radial-gradient(
+
+circle,
+
+rgba(175,210,165,.25),
+
+transparent
+
+);
+
+border-radius:50%;
+
+z-index:-2;
+
+}
